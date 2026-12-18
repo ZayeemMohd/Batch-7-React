@@ -28,8 +28,44 @@ const Header = () => {
   );
 };
 
+const RestaurantCard = () => {
+  return (
+    <div className="res-card">
+      <img
+        className="res-logo"
+        src="https://media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto,w_660/RX_THUMBNAIL/IMAGES/VENDOR/2026/11/9/2ef41043-e529-4922-9e3b-14c7a6d1869d_140117.jpg"
+      />
+      <h3 className="res-title">Imperial Multicuisine Restaurant</h3>
+      <h4 className="res-cuisines">Biryani, Chinese, Indian, Kebabs, Tandoor</h4>
+      <h4 className="res-ratings">⭐️ 4.2 Stars</h4>
+      <h4 className="res-delivery">38 mins | ₹300 for two</h4>
+      <h4 className="res-location">Saroor Nagar West</h4>
+    </div>
+  );
+};
+
 const Body = () => {
-  return <div>I am Body</div>;
+  return (
+    <div>
+      <div className="res-container">
+        <RestaurantCard />
+        <RestaurantCard />
+        <RestaurantCard />
+        <RestaurantCard />
+        <RestaurantCard />
+        <RestaurantCard />
+        <RestaurantCard />
+        <RestaurantCard />
+        <RestaurantCard />
+        <RestaurantCard />
+        <RestaurantCard />
+        <RestaurantCard />
+        <RestaurantCard />
+        <RestaurantCard />
+        <RestaurantCard />
+      </div>
+    </div>
+  );
 };
 
 const Footer = () => {
