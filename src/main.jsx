@@ -33,7 +33,11 @@ const Body = () => {
 };
 
 const Footer = () => {
-  return <div>I am Footer</div>;
+  return (
+    <div className="footer">
+      <h4>© 2026 Restaurnt app. All rights reserved.</h4>
+    </div>
+  );
 };
 
 const AppLayout = () => {
