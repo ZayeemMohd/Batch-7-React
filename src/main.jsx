@@ -31,44 +31,88 @@ const Header = () => {
 // props is simply an object {}. { key: true }
 // props {} => {resName: "Shah Ghouse", resLocation: "ShahAliBanda", resRating: 4}
 
-const RestaurantCard = ({resName, resLocation, resRating}) => {
+//  props = {
+//             resDetails: {
+//                         resName: "Paradise",
+//                         cuisine: ["Biryani", "Chinese", "Mughlai", "Tandoor"],
+//                         avgRating: 4.2,
+//                         delieveryTime: 38,
+//                         costForTwo: 300,
+//                         imgId: "ggbuknqzqc4qoqfnl2cr"
+//                       },
+//             key: "1"
+//           }
+
+const RestaurantCard = ({ resDetails }) => {
+  const { resName, cuisine, avgRating, delieveryTime, costForTwo, imgId } =
+    resDetails;
 
   return (
     <div className="res-card">
       <img
         className="res-logo"
-        src="https://media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto,w_660/RX_THUMBNAIL/IMAGES/VENDOR/2026/11/9/2ef41043-e529-4922-9e3b-14c7a6d1869d_140117.jpg"
+        src={
+          "https://media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto,w_660/" +
+          imgId
+        }
       />
       <h3 className="res-title">{resName}</h3>
-      <h4 className="res-cuisines">
-        Biryani, Chinese, Indian, Kebabs, Tandoor
+      <h4 className="res-cuisines">{cuisine}</h4>
+      <h4 className="res-ratings">⭐️ {avgRating} Stars</h4>
+      <h4 className="res-delivery">
+        {delieveryTime} mins | ₹{costForTwo} for two
       </h4>
-      <h4 className="res-ratings">⭐️ {resRating} Stars</h4>
-      <h4 className="res-delivery">38 mins | ₹300 for two</h4>
-      <h4 className="res-location">{resLocation}</h4>
     </div>
   );
+};
+
+let resObj1 = {
+  resName: "Paradise",
+  cuisine: ["Biryani", "Chinese", "Mughlai", "Tandoor"],
+  avgRating: 4.2,
+  delieveryTime: 38,
+  costForTwo: 300,
+  imgId: "ggbuknqzqc4qoqfnl2cr",
+};
+
+const resObj2 = {
+  resName: "Imperial Multicuisine Restaurant",
+  cuisine: ["North Indian", "Chinese", "Continental"],
+  avgRating: 4.1,
+  delieveryTime: 42,
+  costForTwo: 450,
+  imgId: "rqlwvsmzcfxbg9u6ajgm",
+};
+
+const resObj3 = {
+  resName: "Hotel Shadab",
+  cuisine: ["Biryani", "Chinese"],
+  avgRating: 4.2,
+  delieveryTime: 40,
+  costForTwo: 350,
+  imgId:
+    "RX_THUMBNAIL/IMAGES/VENDOR/2026/8/26/4c3f9984-af4a-4503-8d4d-5ca1e02a52b5_88440.jpg",
+};
+
+const resObj4 = {
+  id: "40377",
+  resName: "Lucky Restaurant",
+  cuisine: ["Biryani", "Tandoor"],
+  avgRating: 4.3,
+  delieveryTime: 36,
+  costForTwo: "₹300 for two",
+  imgId: "uvapcfajlsbctskdhuhl",
+  location: "Santosh Nagar",
 };
 
 const Body = () => {
   return (
     <div>
       <div className="res-container">
-        <RestaurantCard resName="Shah Ghouse" resLocation="ShahAliBanda" resRating={2+2} />
-        <RestaurantCard resName="Pista House" resLocation="ShahAliBanda" />
-        <RestaurantCard />
-        <RestaurantCard />
-        <RestaurantCard />
-        <RestaurantCard />
-        <RestaurantCard />
-        <RestaurantCard />
-        <RestaurantCard />
-        <RestaurantCard />
-        <RestaurantCard />
-        <RestaurantCard />
-        <RestaurantCard />
-        <RestaurantCard />
-        <RestaurantCard />
+        <RestaurantCard resDetails={resObj1} />
+        <RestaurantCard resDetails={resObj2} />
+        <RestaurantCard resDetails={resObj3} />
+        <RestaurantCard resDetails={resObj4} />
       </div>
     </div>
   );
