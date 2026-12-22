@@ -1,3 +1,5 @@
+import { swiggyBaseURL } from "../utils/constants";
+
 const RestaurantCard = ({ resDetails,  }) => {
   const { resName, cuisine, avgRating, delieveryTime, costForTwo, imgId, location } =
     resDetails;
@@ -9,7 +11,7 @@ const RestaurantCard = ({ resDetails,  }) => {
       <img
         className="res-logo"
         src={
-          "https://media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto,w_660/" +
+          swiggyBaseURL +
           imgId
         }
       />
