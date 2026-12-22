@@ -1,20 +1,21 @@
 import { swiggyBaseURL } from "../utils/constants";
 
-const RestaurantCard = ({ resDetails,  }) => {
-  const { resName, cuisine, avgRating, delieveryTime, costForTwo, imgId, location } =
-    resDetails;
+const RestaurantCard = ({ resDetails }) => {
+  const {
+    resName,
+    cuisine,
+    avgRating,
+    delieveryTime,
+    costForTwo,
+    imgId,
+    location,
+  } = resDetails;
 
-  console.log(cuisine);
+  //   console.log(cuisine);
 
   return (
     <div className="res-card">
-      <img
-        className="res-logo"
-        src={
-          swiggyBaseURL +
-          imgId
-        }
-      />
+      <img className="res-logo" src={swiggyBaseURL + imgId} />
       <h3 className="res-title">{resName}</h3>
       <h4 className="res-cuisines">{cuisine.join(", ")}</h4>
       <h4 className="res-ratings">⭐️ {avgRating} Stars</h4>
@@ -25,6 +26,5 @@ const RestaurantCard = ({ resDetails,  }) => {
     </div>
   );
 };
-
 
 export default RestaurantCard;
