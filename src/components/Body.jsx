@@ -1,13 +1,39 @@
 import RestaurantCard from "./RestaurantCard";
 import { useState, useEffect } from "react";
 import Shimmer from "./Shimmer";
+// import { restaurantsAPIURL } from "../utils/constants";
 
 const Body = () => {
   let [restaurantArr, setRestaurantArr] = useState(null);
 
   async function fetchRestaurantArr() {
+    const getPosition = (options = {}) => {
+      return new Promise((resolve, reject) => {
+        if (!("geolocation" in navigator)) {
+          reject(new Error("Geolocation is not supported by your browser."));
+          return;
+        }
+        navigator.geolocation.getCurrentPosition(resolve, reject, options);
+      });
+    };
+
+    // TODO: fetch user location using browser's Geo location api: get lat and lng attch to the swiggy url end
+
+    const position = await getPosition({
+      enableHighAccuracy: true,
+      timeout: 5000,
+      maximumAge: 0,
+    });
+
+    const { latitude, longitude } = position.coords;
+
+    console.log(latitude, longitude);
+
+    const userLat = latitude;
+    const userLng = longitude;
+
     const response = await fetch(
-      "https://www.swiggy.com/dapi/restaurants/list/v5?lat=17.3615636&lng=78.4746645",
+      `https://proxy.corsfix.com/?https://www.swiggy.com/dapi/restaurants/list/v5?lat=${userLat}&lng=${userLng}`,
     );
     const data = await response.json();
 
