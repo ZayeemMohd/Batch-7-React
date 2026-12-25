@@ -1,44 +1,42 @@
 import RestaurantCard from "./RestaurantCard";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Shimmer from "./Shimmer";
 
 const Body = () => {
-  return (
-    // <Shimmer />
+  let [restaurantArr, setRestaurantArr] = useState(null);
 
-    <div>20 Restaunts</div>
+  async function fetchRestaurantArr() {
+    const response = await fetch(
+      "https://www.swiggy.com/dapi/restaurants/list/v5?lat=17.3615636&lng=78.4746645",
+    );
+    const data = await response.json();
 
-    //   <div>
-    //   <button
-    //     onClick={() => {
-    //       console.log("button clicked");
+    setRestaurantArr(
+      data?.data?.cards[1]?.card?.card?.gridElements?.infoWithStyle
+        ?.restaurants,
+    );
+  }
 
-    //       const filteredArr = restaurantArr.filter((resObj) => {
-    //         if (resObj.avgRating > 4.2) {
-    //           return true;
-    //         } else {
-    //           return false;
-    //         }
-    //       });
+  useEffect(() => {
+    fetchRestaurantArr();
+  }, []);
 
-    //       // console.log(filteredArr);
-
-    //       // restaurantArr = filteredArr;
-    //       setRestaurantArr(filteredArr)
-
-    //     }}
-    //   >
-    //     Filter Top Rated Restaurants
-    //   </button>
-
-    //   <div className="res-container">
-    //     {console.log(restaurantArr)}
-    //     {restaurantArr.map((resObj) => {
-    //       return <RestaurantCard key={resObj.id} resDetails={resObj} />;
-    //     })}
-    //   </div>
-    // </div>
-  );
+  if (restaurantArr == null) {
+    return <Shimmer />;
+  } else {
+    return (
+      <div>
+        <div className="res-container">
+          {restaurantArr.map((resObj) => {
+            console.log(resObj);
+            return (
+              <RestaurantCard key={resObj.info.id} resDetails={resObj.info} />
+            );
+          })}
+        </div>
+      </div>
+    );
+  }
 };
 
 export default Body;
