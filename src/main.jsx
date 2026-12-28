@@ -1,8 +1,24 @@
-import React from "react";
 import ReactDOM from "react-dom/client";
 import "./index.css";
+import AppLayout from "./AppLayout.jsx";
 
-import AppLayout from "./AppLayout.jsx"
+// step 1: import createBrowserRouter function
+import { createBrowserRouter, RouterProvider } from "react-router-dom";
+import About from "./components/About.jsx";
 
 
-ReactDOM.createRoot(document.querySelector("#root")).render(<AppLayout />);
+// step 2: create config list using createBrowserRouter
+const appRouter = createBrowserRouter([
+  {
+    path: "/",
+    element: <AppLayout />,
+  },
+  {
+    path: "/about",
+    element: <About />,
+  },
+]);
+
+
+// step 3: implement routing list using RouterProvider
+ReactDOM.createRoot(document.querySelector("#root")).render(<RouterProvider router={appRouter}/>);

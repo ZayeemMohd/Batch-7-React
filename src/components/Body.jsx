@@ -7,6 +7,9 @@ const Body = () => {
   let [restaurantArr, setRestaurantArr] = useState(null);
 
   async function fetchRestaurantArr() {
+    
+    // TODO: fetch user location using browser's Geo location api: get lat and lng attch to the swiggy url end
+    
     const getPosition = (options = {}) => {
       return new Promise((resolve, reject) => {
         if (!("geolocation" in navigator)) {
@@ -17,7 +20,6 @@ const Body = () => {
       });
     };
 
-    // TODO: fetch user location using browser's Geo location api: get lat and lng attch to the swiggy url end
 
     const position = await getPosition({
       enableHighAccuracy: true,
