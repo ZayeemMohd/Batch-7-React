@@ -1,13 +1,11 @@
+import { Link } from "react-router-dom";
 import { logoURL } from "../utils/constants";
 
 const Header = () => {
   return (
     <div className="header">
       <div className="logo-container">
-        <img
-          className="header-logo"
-          src={logoURL}
-        />
+        <img className="header-logo" src={logoURL} />
       </div>
 
       <div className="search-bar">
@@ -17,7 +15,10 @@ const Header = () => {
       <div className="nav-items">
         <ul>
           <li>Home</li>
-          <li>About Us</li>
+          <li>
+            {" "}
+            <Link to={"/about"}>About Us</Link>
+          </li>
           <li>Contact Us</li>
           <li>Cart</li>
         </ul>
@@ -25,6 +26,5 @@ const Header = () => {
     </div>
   );
 };
-
 
 export default Header;

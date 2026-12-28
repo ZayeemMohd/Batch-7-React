@@ -3,6 +3,7 @@ import { Link, useRouteError } from "react-router-dom";
 const Error = () => {
   const error = useRouteError();
   const status = error?.status;
+  const statusText = error?.statusText;
   const isNotFound = status === 404;
 
   return (
@@ -26,13 +27,16 @@ const Error = () => {
           {isNotFound ? "Wrong turn?" : "A little kitchen hiccup"}
         </p>
         <h1 id="error-title">
-          {isNotFound ? "This page isn’t on the menu." : "Oops! Something went wrong."}
+          {isNotFound
+            ? "This page isn’t on the menu."
+            : "Oops! Something went wrong."}
         </h1>
         <p className="error-description">
           {isNotFound
             ? "We couldn’t find the page you were looking for. Let’s get you back to something delicious."
             : "We’re having trouble serving this page right now. Please head home and try again."}
         </p>
+        <p>{ status + ":" + statusText}</p>
         <Link className="error-home-link" to="/">
           Back to home <span aria-hidden="true">→</span>
         </Link>
