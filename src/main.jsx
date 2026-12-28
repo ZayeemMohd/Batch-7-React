@@ -5,6 +5,7 @@ import AppLayout from "./AppLayout.jsx";
 // step 1: import createBrowserRouter function
 import { createBrowserRouter, RouterProvider } from "react-router-dom";
 import About from "./components/About.jsx";
+import Error from "./components/Error.jsx";
 
 
 // step 2: create config list using createBrowserRouter
@@ -12,6 +13,7 @@ const appRouter = createBrowserRouter([
   {
     path: "/",
     element: <AppLayout />,
+    errorElement: <Error />
   },
   {
     path: "/about",
