@@ -14,13 +14,16 @@ const Header = () => {
 
       <div className="nav-items">
         <ul>
-          <li>Home</li>
+          <li> <Link to={"/"}>Home</Link> </li>
           <li>
-            {" "}
             <Link to={"/about"}>About Us</Link>
           </li>
-          <li>Contact Us</li>
-          <li>Cart</li>
+          <li>
+            <Link to={"/contact"}> Contact Us </Link>
+          </li>
+          <li>
+            <Link to={"/cart"}>Cart</Link>{" "}
+          </li>
         </ul>
       </div>
     </div>
