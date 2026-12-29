@@ -9,6 +9,8 @@ import Error from "./components/Error.jsx";
 import Contact from "./components/Contact.jsx";
 import Cart from "./components/Cart.jsx";
 import Body from "./components/Body.jsx";
+import PistaHouse from "./components/RestaurantMenu.jsx";
+import RestaurantMenu from "./components/RestaurantMenu.jsx";
 
 // step 2: create config list using createBrowserRouter
 const appRouter = createBrowserRouter([
@@ -18,7 +20,7 @@ const appRouter = createBrowserRouter([
     children: [
       {
         path: "/",
-        element: <Body />
+        element: <Body />,
       },
       {
         path: "/about",
@@ -31,6 +33,10 @@ const appRouter = createBrowserRouter([
       {
         path: "/cart",
         element: <Cart />,
+      },
+      {
+        path: "/menu/:resId",
+        element: <RestaurantMenu />,
       },
     ],
     errorElement: <Error />,
