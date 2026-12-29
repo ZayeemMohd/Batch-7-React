@@ -8,30 +8,36 @@ import About from "./components/About.jsx";
 import Error from "./components/Error.jsx";
 import Contact from "./components/Contact.jsx";
 import Cart from "./components/Cart.jsx";
-
-
+import Body from "./components/Body.jsx";
 
 // step 2: create config list using createBrowserRouter
 const appRouter = createBrowserRouter([
   {
     path: "/",
     element: <AppLayout />,
-    errorElement: <Error />
+    children: [
+      {
+        path: "/",
+        element: <Body />
+      },
+      {
+        path: "/about",
+        element: <About />,
+      },
+      {
+        path: "/contact",
+        element: <Contact />,
+      },
+      {
+        path: "/cart",
+        element: <Cart />,
+      },
+    ],
+    errorElement: <Error />,
   },
-  {
-    path: "/about",
-    element: <About />,
-  },
-  {
-    path: "/contact",
-    element: <Contact />
-  },
-  {
-    path: "/cart",
-    element: <Cart />
-  }
 ]);
 
-
 // step 3: implement routing list using RouterProvider
-ReactDOM.createRoot(document.querySelector("#root")).render(<RouterProvider router={appRouter}/>);
+ReactDOM.createRoot(document.querySelector("#root")).render(
+  <RouterProvider router={appRouter} />,
+);
