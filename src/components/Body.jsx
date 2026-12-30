@@ -1,6 +1,7 @@
 import RestaurantCard from "./RestaurantCard";
 import { useState, useEffect } from "react";
 import Shimmer from "./Shimmer";
+import { Link } from "react-router-dom";
 // import { restaurantsAPIURL } from "../utils/constants";
 
 const Body = () => {
@@ -58,7 +59,7 @@ const Body = () => {
           {restaurantArr.map((resObj) => {
             console.log(resObj);
             return (
-              <RestaurantCard key={resObj.info.id} resDetails={resObj.info} />
+             <Link key={resObj.info.id} to={`/menu/${resObj.info.id}`}> <RestaurantCard  resDetails={resObj.info} /> </Link> 
             );
           })}
         </div>

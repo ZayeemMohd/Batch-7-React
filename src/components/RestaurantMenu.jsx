@@ -1,5 +1,6 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
+import RestaurantMenuInfoCard from "./RestaurantMenuInfoCard";
 
 const RestaurantMenu = () => {
   const { resId } = useParams();
@@ -24,7 +25,12 @@ const RestaurantMenu = () => {
   if (menu == null) {
     return <div>Loading...</div>;
   } else {
-    return <div>Restaurant Menu Page: {menu[2].card.card.info.name}</div>;
+    return (
+      <div>
+        <RestaurantMenuInfoCard infoData={menu[2].card.card.info} />
+        
+      </div>
+    );
   }
 };
 
