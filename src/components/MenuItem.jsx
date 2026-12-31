@@ -47,3 +47,13 @@ const MenuItem = ({ singleMenuDetail }) => {
 };
 
 export default MenuItem;
+
+
+
+// function calculate(a, b){
+//   let sum = a + b;
+//   let sub = a - b;
+//   let mul = a * b
+
+
+// }

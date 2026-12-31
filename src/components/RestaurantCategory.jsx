@@ -14,7 +14,12 @@ const RestaurantCategory = ({ menuDetails }) => {
 
       <div className="category-body">
         {itemCards.map((elem) => {
-          return <MenuItem singleMenuDetail={elem.card.info} />;
+          return (
+            <MenuItem
+              key={elem.card.info.id}
+              singleMenuDetail={elem.card.info}
+            />
+          );
         })}
       </div>
     </div>
