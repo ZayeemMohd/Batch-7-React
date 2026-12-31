@@ -1,4 +1,4 @@
-import { swiggyBaseURL } from "../utils/constants";
+import { menuPageImageBaseURL, swiggyBaseURL } from "../utils/constants";
 
 const RestaurantMenuInfoCard = ({ infoData }) => {
   const {
@@ -12,10 +12,16 @@ const RestaurantMenuInfoCard = ({ infoData }) => {
     sla,
     totalRatingsString,
   } = infoData;
+
+
+  console.log("Apna base url: ", menuPageImageBaseURL + cloudinaryImageId)
   return (
     <div className="menu-info-div">
       <h1>{name}</h1>
-      <img className="menu-info-img" src={swiggyBaseURL + cloudinaryImageId} />
+      <img
+        className="menu-info-img"
+        src={menuPageImageBaseURL + cloudinaryImageId}
+      />
       <p>
         ⭐️ {avgRating}({totalRatingsString}) • {costForTwoMessage}
       </p>
