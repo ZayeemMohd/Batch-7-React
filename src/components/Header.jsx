@@ -1,7 +1,12 @@
 import { Link } from "react-router-dom";
 import { logoURL } from "../utils/constants";
+import useOnlineStatus from "../utils/useOnlineStatus";
 
 const Header = () => {
+
+
+  const isOnline = useOnlineStatus();
+
   return (
     <div className="header">
       <Link to={"/"}>
@@ -17,6 +22,7 @@ const Header = () => {
 
       <div className="nav-items">
         <ul>
+          <li>{isOnline ? "Online 🟢" : "Offline 🛑"}</li>
           <li> <Link to={"/"}>Home</Link> </li>
           <li>
             <Link to={"/about"}>About Us</Link>
