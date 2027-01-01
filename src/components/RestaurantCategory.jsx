@@ -1,13 +1,14 @@
 import React, { useState } from "react";
 import MenuItem from "./menuItem";
 
-const RestaurantCategory = ({ menuDetails }) => {
+const RestaurantCategory = ({ menuDetails, command, setIndex }) => {
   const { title, itemCards } = menuDetails;
 
-  const [showBody, setShowBody] = useState(false);
+  let showBody = command
 
   function headerClickHandler() {
-    setShowBody(!showBody)
+    // setShowBody(!showBody)
+    setIndex();
   }
 
   return (
@@ -21,7 +22,7 @@ const RestaurantCategory = ({ menuDetails }) => {
         <span>
           {title} ({itemCards.length})
         </span>{" "}
-        <span>⬇️</span>
+        <span>{showBody ? "⬆️" : "⬇️"}</span>
       </div>
 
       {showBody && (
