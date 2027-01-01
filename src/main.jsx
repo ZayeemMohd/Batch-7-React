@@ -9,8 +9,10 @@ import Error from "./components/Error.jsx";
 import Contact from "./components/Contact.jsx";
 import Cart from "./components/Cart.jsx";
 import Body from "./components/Body.jsx";
-import PistaHouse from "./components/RestaurantMenu.jsx";
 import RestaurantMenu from "./components/RestaurantMenu.jsx";
+
+import { lazy, Suspense } from "react";
+const Grocery = lazy(() => import("./components/Grocery.jsx"));
 
 // step 2: create config list using createBrowserRouter
 const appRouter = createBrowserRouter([
@@ -37,6 +39,14 @@ const appRouter = createBrowserRouter([
       {
         path: "/menu/:resId",
         element: <RestaurantMenu />,
+      },
+      {
+        path: "/grocery",
+        element: (
+          <Suspense fallback={<h1>Loading...</h1>}>
+            <Grocery />
+          </Suspense>
+        ),
       },
     ],
     errorElement: <Error />,
